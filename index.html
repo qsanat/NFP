@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRC NSW Recorded Crime Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero card">
+      <div>
+        <p class="eyebrow">Community Restorative Centre</p>
+        <h1>NSW Recorded Crime Dashboard</h1>
+        <p class="hero-copy">
+          Interactive regional crime patterns to support service targeting, transitional housing planning,
+          and evidence-based advocacy across New South Wales.
+        </p>
+      </div>
+      <div class="hero-meta">
+        <div>
+          <span class="meta-label">Coverage</span>
+          <strong id="coverageText">Loading...</strong>
+        </div>
+        <div>
+          <span class="meta-label">Source</span>
+          <strong>Published Google Sheet</strong>
+        </div>
+      </div>
+    </header>
+
+    <section id="statusPanel" class="status-panel card loading" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <div>
+        <strong id="statusTitle">Loading dashboard data</strong>
+        <p id="statusMessage">Fetching and reshaping monthly NSW crime records in your browser.</p>
+      </div>
+    </section>
+
+    <main id="dashboard" class="dashboard hidden">
+      <section class="controls card">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Filters</p>
+            <h2>Explore by period, place, and offence type</h2>
+          </div>
+          <button id="resetFiltersBtn" class="ghost-button" type="button">Reset all</button>
+        </div>
+
+        <div class="filters-grid">
+          <label class="field">
+            <span>From month</span>
+            <select id="fromMonthSelect"></select>
+          </label>
+
+          <label class="field">
+            <span>To month</span>
+            <select id="toMonthSelect"></select>
+          </label>
+
+          <label class="field">
+            <span>SA4 region</span>
+            <select id="regionSelect" multiple></select>
+            <small>Ctrl/Cmd-click for multi-select</small>
+          </label>
+
+          <label class="field">
+            <span>Offence category</span>
+            <select id="categorySelect">
+              <option value="">All categories</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Subcategory</span>
+            <select id="subcategorySelect">
+              <option value="">All subcategories</option>
+            </select>
+          </label>
+
+          <label class="field inline-field">
+            <span>Trend grain</span>
+            <div class="toggle-group" id="timeGrainToggle" role="group" aria-label="Trend grain">
+              <button type="button" data-grain="monthly" class="toggle-button active">Monthly</button>
+              <button type="button" data-grain="yearly" class="toggle-button">Yearly</button>
+            </div>
+          </label>
+        </div>
+
+        <div class="active-filters" id="activeFilters"></div>
+      </section>
+
+      <section class="kpi-grid">
+        <article class="kpi card">
+          <span class="kpi-label">Total Incidents</span>
+          <strong id="totalIncidentsKpi">0</strong>
+        </article>
+        <article class="kpi card">
+          <span class="kpi-label">Top Region</span>
+          <strong id="topRegionKpi">-</strong>
+        </article>
+        <article class="kpi card">
+          <span class="kpi-label">Top Offence Category</span>
+          <strong id="topCategoryKpi">-</strong>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="chart-card card chart-tall">
+          <div class="section-head compact">
+            <div>
+              <p class="eyebrow">Regional Hotspots</p>
+              <h2>Incident volume by SA4</h2>
+            </div>
+            <div class="context-pill" id="regionCrossFilterPill">All regions</div>
+          </div>
+          <div id="regionBarChart" class="chart"></div>
+        </article>
+
+        <article class="chart-card card chart-wide">
+          <div class="section-head compact">
+            <div>
+              <p class="eyebrow">Long-term Trends</p>
+              <h2>Recorded incidents over time</h2>
+            </div>
+          </div>
+          <div id="trendLineChart" class="chart"></div>
+        </article>
+
+        <article class="chart-card card chart-wide">
+          <div class="section-head compact">
+            <div>
+              <p class="eyebrow">Offence Breakdown</p>
+              <h2 id="breakdownTitle">Categories by total incidents</h2>
+            </div>
+            <button id="breakdownBackBtn" class="ghost-button hidden" type="button">Back to categories</button>
+          </div>
+          <div id="offenceBreakdownChart" class="chart"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
